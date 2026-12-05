@@ -36,7 +36,7 @@ const Accordion = () => {
                 className="mg-bt"
                 onClick={() => setAllowMulti((prev) => !prev)}
             >
-                Allow Multiple Selection
+                {allowMulti ? "Disable" : "Enable"} Multiple Selection
             </button>
             {data && data.length > 0 ? (
                 data.map((item) => (
@@ -46,9 +46,18 @@ const Accordion = () => {
                             <span
                                 onClick={() =>
                                     setSelected((prev) => {
+                                        const isCurrentSelected = prev.includes(
+                                            item.id,
+                                        );
                                         return allowMulti
-                                            ? [...prev, item.id]
-                                            : [item.id];
+                                            ? isCurrentSelected
+                                                ? prev.filter(
+                                                      (a) => a !== item.id,
+                                                  )
+                                                : [...prev, item.id]
+                                            : isCurrentSelected
+                                              ? []
+                                              : [item.id];
                                     })
                                 }
                             >
