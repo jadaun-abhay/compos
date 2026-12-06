@@ -3,3 +3,8 @@ export interface AccordionItemType {
     title: string;
     description: string;
 }
+
+export interface colorGeneratorI {
+    convention: "hex" | "rgb";
+    color?: string;
+}

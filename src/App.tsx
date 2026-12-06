@@ -1,4 +1,5 @@
 import Accordion from "./components/accordion";
+import ColorGenerator from "./components/color-generator";
 
 function App() {
     return (
@@ -13,6 +14,7 @@ function App() {
                 Welcome to Compos !!!
             </h1>
             <Accordion />
+            <ColorGenerator />
         </>
     );
 }
