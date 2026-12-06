@@ -31,9 +31,9 @@ const Accordion = () => {
 
     return (
         <div className="accordion">
-            <h2 className="header">Accordion</h2>
+            <h2>Accordion</h2>
             <button
-                className="mg-bt"
+                className="accordion-switch"
                 onClick={() => setAllowMulti((prev) => !prev)}
             >
                 {allowMulti ? "Disable" : "Enable"} Multiple Selection
@@ -41,29 +41,25 @@ const Accordion = () => {
             {data && data.length > 0 ? (
                 data.map((item) => (
                     <div className="item">
-                        <div className="item-header">
-                            <h2>{item.title}</h2>
-                            <span
-                                onClick={() =>
-                                    setSelected((prev) => {
-                                        const isCurrentSelected = prev.includes(
-                                            item.id,
-                                        );
-                                        return allowMulti
-                                            ? isCurrentSelected
-                                                ? prev.filter(
-                                                      (a) => a !== item.id,
-                                                  )
-                                                : [...prev, item.id]
-                                            : isCurrentSelected
-                                              ? []
-                                              : [item.id];
-                                    })
-                                }
-                            >
-                                +
-                            </span>
-                        </div>
+                        <h3>{item.title}</h3>
+                        <span
+                            onClick={() =>
+                                setSelected((prev) => {
+                                    const isCurrentSelected = prev.includes(
+                                        item.id,
+                                    );
+                                    return allowMulti
+                                        ? isCurrentSelected
+                                            ? prev.filter((a) => a !== item.id)
+                                            : [...prev, item.id]
+                                        : isCurrentSelected
+                                          ? []
+                                          : [item.id];
+                                })
+                            }
+                        >
+                            +
+                        </span>
                         <p>{selected.includes(item.id) && item.description}</p>
                     </div>
                 ))
