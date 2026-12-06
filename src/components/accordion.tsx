@@ -41,26 +41,34 @@ const Accordion = () => {
             {data && data.length > 0 ? (
                 data.map((item) => (
                     <div className="item">
-                        <h3>{item.title}</h3>
-                        <span
-                            onClick={() =>
-                                setSelected((prev) => {
-                                    const isCurrentSelected = prev.includes(
-                                        item.id,
-                                    );
-                                    return allowMulti
-                                        ? isCurrentSelected
-                                            ? prev.filter((a) => a !== item.id)
-                                            : [...prev, item.id]
-                                        : isCurrentSelected
-                                          ? []
-                                          : [item.id];
-                                })
-                            }
-                        >
-                            +
-                        </span>
-                        <p>{selected.includes(item.id) && item.description}</p>
+                        <div className="acc-title">
+                            <h3>{item.title}</h3>
+                            <span
+                                onClick={() =>
+                                    setSelected((prev) => {
+                                        const isCurrentSelected = prev.includes(
+                                            item.id,
+                                        );
+                                        return allowMulti
+                                            ? isCurrentSelected
+                                                ? prev.filter(
+                                                      (a) => a !== item.id,
+                                                  )
+                                                : [...prev, item.id]
+                                            : isCurrentSelected
+                                              ? []
+                                              : [item.id];
+                                    })
+                                }
+                            >
+                                +
+                            </span>
+                        </div>
+                        {selected.includes(item.id) && (
+                            <p style={{ paddingTop: "1rem" }}>
+                                {item.description}
+                            </p>
+                        )}
                     </div>
                 ))
             ) : (
